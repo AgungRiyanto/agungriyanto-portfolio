@@ -11,7 +11,11 @@ module.exports = {
   ],
   theme: {
     extend: {
-      screens: { sm: "480px", md: "768px", lg: "976px", xl: "1440pd" },
+      fontFamily: {
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+      },
+      screens: { sm: "480px", md: "768px", lg: "976px", xl: "1440px" },
       animation: {
         fadeIn: "fadeIn 1.5s",
         bounce:

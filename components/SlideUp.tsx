@@ -1,35 +1,41 @@
-"use client" // this is a client component
+"use client"
 
-import React, { useEffect, useRef, ReactNode } from "react"
+import React, { useEffect, useRef, useState, ReactNode } from "react"
+
 interface Props {
   offset?: string
   children?: ReactNode
-  // any props that come into the component
 }
 
-export default function SlideUp({ children, offset = "0px" }: Props) {
-  const ref = useRef(null)
+export default function SlideUp({ children, offset = "-60px 0px -60px 0px" }: Props) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
+    const el = ref.current
+    if (!el) return
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.remove("opacity-0")
-            entry.target.classList.add("animate-slideUpCubiBezier")
+            setIsVisible(true)
+            observer.unobserve(entry.target)
           }
         })
       },
       { rootMargin: offset }
     )
 
-    if (ref.current) {
-      observer.observe(ref.current)
-    }
-  }, [ref])
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [offset])
 
   return (
-    <div ref={ref} className="relative opacity-0">
+    <div
+      ref={ref}
+      className={`relative ${isVisible ? "reveal-visible" : "reveal-hidden"}`}
+    >
       {children}
     </div>
   )
