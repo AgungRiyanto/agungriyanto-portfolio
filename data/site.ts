@@ -37,28 +37,60 @@ export interface SkillGroup {
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    category: "Mobile",
-    items: ["React Native", "Flutter", "Expo", "Dart", "Android & iOS"],
+    category: "Mobile & Desktop",
+    items: ["React Native", "Flutter", "Expo", "Dart", "Electron", "Android & iOS"],
   },
   {
-    category: "Frontend",
-    items: ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML5 & CSS3"],
+    category: "Frontend & UI",
+    items: [
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "Ant Design",
+      "Chakra UI",
+      "Bootstrap",
+      "daisyUI",
+      "Styled Components",
+      "Redux",
+      "React Query",
+      "React Router",
+      "Storybook",
+      "HTML5 & CSS3",
+    ],
   },
   {
     category: "Backend & API",
-    items: ["Node.js", "Express.js", "Nest.js", "Laravel", "PHP", "REST API"],
+    items: ["Node.js", "Express.js", "Nest.js", "Laravel", "PHP", "Socket.io", "JWT", "REST API"],
   },
   {
-    category: "Database & BaaS",
-    items: ["PostgreSQL", "MySQL", "SQLite", "Supabase", "Firebase"],
+    category: "Database & ORM",
+    items: ["PostgreSQL", "MySQL", "SQLite", "Prisma", "Sequelize", "Supabase", "Firebase"],
+  },
+  {
+    category: "DevOps & Cloud",
+    items: ["Docker", "Nginx", "Jenkins", "Vercel", "Sentry"],
+  },
+  {
+    category: "Testing & Tooling",
+    items: [
+      "Jest",
+      "Testing Library",
+      "ESLint",
+      "Babel",
+      "Git & GitHub",
+      "GitLab",
+      "npm",
+      "Yarn",
+      "Figma",
+      "Postman",
+      "Agile / Scrum",
+    ],
   },
   {
     category: "AI-Assisted Tools",
     items: ["AntiGravity", "Claude / ChatGPT", "OpenCode"],
-  },
-  {
-    category: "Tools & Workflow",
-    items: ["Git & GitHub", "Docker", "Figma", "Postman", "Agile / Scrum"],
   },
 ]
 
